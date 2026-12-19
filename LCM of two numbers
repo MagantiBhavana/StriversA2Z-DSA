@@ -1,0 +1,17 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        int a = s.nextInt();
+        int b = s.nextInt();
+        int x = a, y = b;
+        while (b != 0) {
+            int r = a % b;
+            a = b;
+            b = r;
+        }
+        int gcd = a;
+        int lcm = (x * y) / gcd;
+        System.out.println(lcm);
+    }
+}
