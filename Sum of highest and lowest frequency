@@ -1,0 +1,29 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        int n = s.nextInt();
+        int[] arr = new int[n];
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            arr[i] = s.nextInt();
+            if (map.containsKey(arr[i])) {
+                map.put(arr[i], map.get(arr[i]) + 1);
+            } else {
+                map.put(arr[i], 1);
+            }
+        }
+        int max = 0;
+        int min = n;
+        for (int key : map.keySet()) {
+            int count = map.get(key);
+            if (count > max) {
+                max = count;
+            }
+            if (count < min) {
+                min = count;
+            }
+        }
+        System.out.println(max + min);
+    }
+}
