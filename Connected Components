@@ -1,0 +1,91 @@
+
+import java.util.*;
+
+class Solution {
+
+    public int countComponents(int V, List<List<Integer>> edges) {
+
+        List<List<Integer>> adj = new ArrayList<>();
+
+        // Create adjacency list
+        for (int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        // Add edges
+        for (List<Integer> edge : edges) {
+
+            int u = edge.get(0);
+            int v = edge.get(1);
+
+            adj.get(u).add(v);
+            adj.get(v).add(u);
+        }
+
+        // Three states
+        int[] state = new int[V];
+        Arrays.fill(state, 1);
+
+        int count = 0;
+
+        // Check every vertex
+        for (int i = 0; i < V; i++) {
+
+            if (state[i] == 1) {
+
+                count++;
+
+                dfs(i, adj, state);
+            }
+        }
+
+        return count;
+    }
+
+    void dfs(int node, List<List<Integer>> adj, int[] state) {
+
+        state[node] = 2; // In progress
+
+        for (int neighbour : adj.get(node)) {
+
+            if (state[neighbour] == 1) {
+                dfs(neighbour, adj, state);
+            }
+        }
+
+        state[node] = 3; // Visited
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of vertices: ");
+        int V = sc.nextInt();
+
+        System.out.print("Enter number of edges: ");
+        int E = sc.nextInt();
+
+        List<List<Integer>> edges = new ArrayList<>();
+
+        System.out.println("Enter edges (u v):");
+
+        for (int i = 0; i < E; i++) {
+
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            edges.add(Arrays.asList(u, v));
+        }
+
+        Solution obj = new Solution();
+        System.out.println(
+            "Connected Components: " +
+            obj.countComponents(V, edges)
+        );
+        sc.close();
+    }
+}
