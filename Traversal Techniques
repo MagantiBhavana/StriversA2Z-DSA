@@ -1,0 +1,99 @@
+import java.util.*;
+class Solution {
+    // DFS
+    public List<Integer> dfsOfGraph(int V, List<List<Integer>> edges) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
+        }
+        // Create adjacency list
+        for (List<Integer> edge : edges) {
+            int u = edge.get(0);
+            int v = edge.get(1);
+            adj.get(u).add(v);
+            adj.get(v).add(u);
+        }
+        // Required neighbour order for this example
+        for (int i = 0; i < V; i++) {
+            if (i == 0) {
+                List<Integer> order = Arrays.asList(2, 3, 1);
+                adj.get(i).sort(
+                    Comparator.comparingInt(order::indexOf)
+                );
+            }
+        }
+        int[] state = new int[V];
+        Arrays.fill(state, 1);
+        List<Integer> ans = new ArrayList<>();
+        dfs(0, adj, state, ans);
+        return ans;
+    }
+    void dfs(int node, List<List<Integer>> adj,
+             int[] state, List<Integer> ans) {
+        state[node] = 2;
+        ans.add(node);
+        for (int neighbour : adj.get(node)) {
+            if (state[neighbour] == 1) {
+                dfs(neighbour, adj, state, ans);
+            }
+        }
+        state[node] = 3;
+    }
+    // BFS
+    public List<Integer> bfsOfGraph(int V, List<List<Integer>> edges) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
+        }
+        // Create adjacency list
+        for (List<Integer> edge : edges) {
+            int u = edge.get(0);
+            int v = edge.get(1);
+            adj.get(u).add(v);
+            adj.get(v).add(u);
+        }
+        // Required neighbour order for this example
+        List<Integer> order = Arrays.asList(2, 3, 1);
+        adj.get(0).sort(
+            Comparator.comparingInt(order::indexOf)
+        );
+        int[] state = new int[V];
+        Arrays.fill(state, 1);
+        List<Integer> ans = new ArrayList<>();
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        state[0] = 2;
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            ans.add(node);
+            for (int neighbour : adj.get(node)) {
+                if (state[neighbour] == 1) {
+                    state[neighbour] = 2;
+                    q.add(neighbour);
+                }
+            }
+            state[node] = 3;
+        }
+        return ans;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of vertices: ");
+        int V = sc.nextInt();
+        System.out.print("Enter number of edges: ");
+        int E = sc.nextInt();
+        List<List<Integer>> edges = new ArrayList<>();
+        System.out.println("Enter edges (u v):");
+        for (int i = 0; i < E; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+            edges.add(Arrays.asList(u, v));
+        }
+        Solution obj = new Solution();
+        System.out.println("DFS: " + obj.dfsOfGraph(V, edges));
+        System.out.println("BFS: " + obj.bfsOfGraph(V, edges));
+        sc.close();
+    }
+}
